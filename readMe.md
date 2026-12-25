@@ -162,7 +162,7 @@ We also provide [generate_synthetic_dataset.py](src/main/dataset/generate_synthe
 - Support multiple thread for insertion, lookup, and filtering
 - Accelerate CER in memory disaggregated environments
 
-## Clarification & 
+## Self-check of the paper via LLM & key clarification
 
 I took this paper very seriously and wanted it to be as free of errors as possible. However, I had previously checked the data only by hand, and I missed a number of problems. I recently used an LLM to recheck the paper carefully, and it identified several errors and data anomalies, e.g., a 1.25x speedup in the Introduction should be 1.2x speedup, numbers in the experimental analysis that are inconsistent with the corresponding figures, and questionable entries in Table II. Many of these were due to my own carelessness. Some were data-entry errors; others arose because our method's performance dropped somewhat after we added experiments during revision, and I failed to update the corresponding text. I sincerely apologize for these errors.
 
