@@ -161,3 +161,9 @@ We also provide [generate_synthetic_dataset.py](src/main/dataset/generate_synthe
 ## Future work
 - Support multiple thread for insertion, lookup, and filtering
 - Accelerate CER in memory disaggregated environments
+
+## Clarification & 
+
+I took this paper very seriously and wanted it to be as free of errors as possible. However, I had previously checked the data only by hand, and I missed a number of problems. I recently used an LLM to recheck the paper carefully, and it identified several errors and data anomalies, e.g., a 1.25x speedup in the Introduction should be 1.2x speedup, numbers in the experimental analysis that are inconsistent with the corresponding figures, and questionable entries in Table II. Many of these were due to my own carelessness. Some were data-entry errors; others arose because our method's performance dropped somewhat after we added experiments during revision, and I failed to update the corresponding text. I sincerely apologize for these errors.
+
+The LLM noted that some entries in Table II differ by identical amounts. This is because, with S3 as the storage medium, some of the results for Esper and Flink were derived rather than measured end to end. In theory, with storage fixed, switching engines should noticeably affect only the match time; with the engine fixed, switching storage media should affect only the pull time. Given the limited revision time, we therefore calculated these end-to-end query times by combining separately measured pull and match times. We considered this a reasonable approximation at the time, but we should have stated this explicitly in the paper. We apologize for the omission.
